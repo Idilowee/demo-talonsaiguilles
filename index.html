@@ -148,22 +148,6 @@
     .ev-date { font-size: 11px; color: rgba(250,250,250,.6); font-weight: 300; margin-top: 6px; }
     .ev-side { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; }
 
-    /* Actualités */
-    .news-section { padding: 80px 64px; background: var(--white); position: relative; z-index: 1; }
-    .news-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4px; }
-    .news-card { position: relative; overflow: hidden; cursor: pointer; }
-    .news-card::after { content: ''; position: absolute; inset: 0; background: var(--red); opacity: 0; transition: opacity .4s; pointer-events: none; }
-    .news-card:hover::after { opacity: .1; }
-    .news-grid > .news-card:first-child { height: 100%; display: flex; flex-direction: column; }
-    .news-grid > .news-card:first-child .news-card-inner { flex: 1; }
-    .news-card-inner { background: var(--black); min-height: 280px; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; transition: transform .5s cubic-bezier(.16,1,.3,1); }
-    .news-card:hover .news-card-inner { transform: scale(1.01); }
-    .news-side { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; }
-    .news-sm .news-card-inner { min-height: 180px; }
-    .news-tag { font-family: var(--c); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
-    .news-title { font-family: var(--c); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; color: var(--white); line-height: 1.05; }
-    .news-sm .news-title { font-size: 1.1rem; }
-    .news-sub { font-size: 12px; color: rgba(250,250,250,.65); margin-top: 6px; font-weight: 300; }
 
     /* Footer / CTA */
     .footer-cta { background: var(--black); padding: 64px; display: grid; grid-template-columns: auto 1fr auto; gap: 48px; align-items: center; border-top: 1px solid rgba(255,255,255,.05); position: relative; z-index: 1; }
@@ -177,6 +161,12 @@
     .footer-links { display: flex; gap: 24px; }
     .footer-links a { font-family: var(--c); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,250,250,.5); text-decoration: none; transition: color .2s; }
     .footer-links a:hover { color: var(--red); }
+
+    .footer-social { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; }
+    .footer-social-label { font-family: var(--c); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,250,250,.7); }
+    .footer-links { align-items: flex-start; }
+    .footer-links a { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .footer-links a svg { display: block; }
 
     /* ══ ASSOCIATION ═══════════════════════════════════════ */
 
@@ -263,6 +253,19 @@
     .step-num { font-family: var(--c); font-weight: 800; font-size: 2.2rem; color: var(--red); line-height: 1; min-width: 28px; }
     .step-txt strong { display: block; font-family: var(--c); font-weight: 700; font-size: 1rem; text-transform: uppercase; color: var(--white); letter-spacing: .04em; margin-bottom: 4px; }
     .step-txt span { font-size: 13px; font-weight: 300; color: rgba(250,250,250,.65); line-height: 1.5; }
+
+    .form-err { display: none; margin-top: 14px; font-size: 13px; line-height: 1.5; color: #B3261E; }
+    .form-err a { color: inherit; text-decoration: underline; }
+    button[type="submit"][disabled] { opacity: .6; cursor: wait; }
+
+    /* Page candidat */
+    .dl-box p { font-size: 13px; font-weight: 300; color: rgba(250,250,250,.75); line-height: 1.7; margin-bottom: 28px; }
+    .dl-list { display: flex; flex-direction: column; gap: 14px; }
+    .dl-btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border: 1px solid rgba(250,250,250,.3); color: var(--white); text-decoration: none; font-family: var(--c); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; transition: background .25s, border-color .25s; }
+    .dl-btn small { display: block; font-weight: 400; font-size: 10px; letter-spacing: .12em; color: rgba(250,250,250,.65); margin-top: 3px; }
+    .dl-btn svg { flex-shrink: 0; }
+    .dl-btn:hover, .dl-btn:focus-visible { background: var(--red); border-color: var(--red); outline: none; }
+    .dl-btn:hover small, .dl-btn:focus-visible small { color: var(--white); }
 
     /* Page contact */
     .cc-sec { background: #F5F3F0; padding: 80px 64px; }
@@ -355,7 +358,7 @@
       nav { padding: 0 32px; }
       .hero-left { padding: 60px 32px; }
       .who { padding: 60px 32px; }
-      .events-section, .news-section { padding: 0 32px 60px; }
+      .events-section { padding: 0 32px 60px; }
       .footer-cta { padding: 48px 32px; grid-template-columns: 1fr; }
       .footer-bottom { padding: 32px; }
       .page-hero-white { padding: 60px 32px; }
@@ -382,8 +385,8 @@
       .hero-right { display: none; }
       .stats { grid-template-columns: repeat(2,1fr); }
       .who-grid { grid-template-columns: 1fr; }
-      .ev-grid, .news-grid { grid-template-columns: 1fr; }
-      .ev-side, .news-side { grid-template-rows: auto auto; }
+      .ev-grid { grid-template-columns: 1fr; }
+      .ev-side { grid-template-rows: auto auto; }
       .numbers-grid { grid-template-columns: repeat(2,1fr); gap: 40px 0; }
       .ev-list-grid, .eng-photos { grid-template-columns: 1fr; }
       .model-intro-grid { grid-template-columns: 1fr; }
@@ -409,6 +412,7 @@
   <ul class="nav-links" id="navLinks">
     <li><a onclick="go('about')"   data-page="about">L'association</a></li>
     <li><a onclick="go('model')"   data-page="model">Devenir mannequin</a></li>
+    <li><a onclick="go('candidate')" data-page="candidate">Devenir candidat</a></li>
     <li><a onclick="go('partner')" data-page="partner">Devenir partenaire</a></li>
     <li><a onclick="go('contact')" data-page="contact">Nous contacter</a></li>
     <li class="nav-brand-logo"><img src="LOGOS.N.png" alt="Logo" /></li>
@@ -425,7 +429,7 @@
 
   <section class="hero">
     <div class="hero-left">
-      <p class="hero-eyebrow">TALONS · ROUBAIX · DEPUIS 1992</p>
+      <p class="hero-eyebrow">TALONS AIGUILLES · ROUBAIX · DEPUIS 1992</p>
       <h1 class="hero-title">
         <span class="ww"><span class="w">LA MODE</span></span>
         <span class="ww"><span class="w">À L'ÉTAT</span></span>
@@ -487,37 +491,6 @@
     </div>
   </section>
 
-  <section class="news-section">
-    <p class="section-label reveal">Actualités</p>
-    <div class="news-grid">
-      <div class="news-card reveal">
-        <div class="news-card-inner" style="background:linear-gradient(160deg,rgba(13,13,13,.65),rgba(26,26,26,.65)), url('Photo-actu-focus.jpg') center/cover no-repeat;">
-          <div class="news-tag">— Retour sur le CJC</div>
-          <div>
-            <div class="news-title">Nos focus créateurs</div>
-            <div class="news-sub">CJC · Chambre de Commerce</div>
-          </div>
-        </div>
-      </div>
-      <div class="news-side">
-        <div class="news-card news-sm reveal rd1">
-          <div class="news-card-inner" style="background:linear-gradient(160deg,rgba(20,20,20,.7),rgba(20,20,20,.7)), url('Photo-actu-metgala.jpg') center/cover no-repeat;">
-            <div class="news-tag">Mode</div>
-            <div class="news-title">Met Gala 2026</div>
-            <div class="news-sub">Le meilleur et le pire des looks</div>
-          </div>
-        </div>
-        <div class="news-card news-sm reveal rd2">
-          <div class="news-card-inner" style="background:linear-gradient(160deg,rgba(17,17,17,.7),rgba(17,17,17,.7)), url('Photo-actu-NIKE.jpg') center/cover no-repeat;">
-            <div class="news-tag">Sport & Mode</div>
-            <div class="news-title">Nike réinvente la coupe du monde</div>
-            <div class="news-sub">Talons Aiguilles · Tribune mode</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Footer CTA -->
   <div class="footer-cta">
     <img src="LOGOS.B.png" alt="Logo" class="footer-logo reveal" />
@@ -535,7 +508,7 @@
       <p>Talons Aiguilles</p>
       <span>Since 1992 · Première association étudiante de mode en France</span>
     </div>
-    <div class="footer-links"><a href="https://www.instagram.com/talonsaiguillesedhec/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@talonsaiguillesedhec" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.linkedin.com/company/talons-aiguilles/posts/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    <div class="footer-social"><span class="footer-social-label">Rejoins-nous sur :</span><div class="footer-links"><a href="https://www.instagram.com/talonsaiguillesedhec/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span>Instagram</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@talonsaiguillesedhec" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><span>TikTok</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.4 1.9 4 4.5 4.2"/></svg></a><a href="https://www.linkedin.com/company/talons-aiguilles/posts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span>LinkedIn</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6"/><path d="M8 7.5v.01"/><path d="M12 17v-6"/><path d="M12 13.2a3 3 0 0 1 6 0V17"/></svg></a></div></div>
   </div>
 </div>
 
@@ -651,7 +624,7 @@
   </div>
   <div class="footer-bottom">
     <div class="footer-brand"><p>Talons Aiguilles</p><span>Since 1992 · Première association étudiante de mode en France</span></div>
-    <div class="footer-links"><a href="https://www.instagram.com/talonsaiguillesedhec/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@talonsaiguillesedhec" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.linkedin.com/company/talons-aiguilles/posts/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    <div class="footer-social"><span class="footer-social-label">Rejoins-nous sur :</span><div class="footer-links"><a href="https://www.instagram.com/talonsaiguillesedhec/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span>Instagram</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@talonsaiguillesedhec" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><span>TikTok</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.4 1.9 4 4.5 4.2"/></svg></a><a href="https://www.linkedin.com/company/talons-aiguilles/posts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span>LinkedIn</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6"/><path d="M8 7.5v.01"/><path d="M12 17v-6"/><path d="M12 13.2a3 3 0 0 1 6 0V17"/></svg></a></div></div>
   </div>
 </div>
 
@@ -706,23 +679,24 @@
     <p class="section-label">Candidature</p>
     <h2 class="section-title">Postule dès maintenant</h2>
     <div class="form-wrap">
-      <form onsubmit="fOk(event,'mok','mf')">
+      <form onsubmit="gfSubmit(event,'mok','mf')">
         <div id="mok" class="form-ok"><div class="ck">✓</div><h3>Candidature envoyée !</h3><p>Notre équipe te contactera dans les prochains jours.</p></div>
         <div id="mf">
           <div class="fg">
-            <div class="field"><label>Prénom *</label><input type="text" required placeholder="Ton prénom"/></div>
-            <div class="field"><label>Nom *</label><input type="text" required placeholder="Ton nom"/></div>
-            <div class="field"><label>Email *</label><input type="email" required placeholder="ton@email.com"/></div>
-            <div class="field"><label>Téléphone</label><input type="tel" placeholder="+33 6 XX XX XX XX"/></div>
-            <div class="field"><label>Année de naissance</label><input type="number" placeholder="Ex : 2002" min="1950" max="2015"/></div>
-            <div class="field"><label>Taille (cm)</label><input type="number" placeholder="170" min="140" max="220"/></div>
-            <div class="field"><label>Expérience défilé</label><select><option value="">— Sélectionner —</option><option>Non, première fois</option><option>Oui, en association</option><option>Oui, professionnellement</option></select></div>
-            <div class="field"><label>Vous nous avez connus via</label><select><option value="">— Sélectionner —</option><option>Instagram</option><option>TikTok</option><option>Bouche à oreille</option><option>Forum des asso</option></select></div>
-            <div class="field ff"><label>Lettre de motivation *</label><textarea required placeholder="Pourquoi souhaites-tu rejoindre Talons Aiguilles ?"></textarea></div>
-            <div class="field ff"><label>Lien photos *</label><input type="url" required placeholder="Instagram, Drive, Portfolio…"/></div>
+            <div class="field"><label>Prénom *</label><input name="f1" type="text" required placeholder="Ton prénom"/></div>
+            <div class="field"><label>Nom *</label><input name="f2" type="text" required placeholder="Ton nom"/></div>
+            <div class="field"><label>Email *</label><input name="f3" type="email" required placeholder="ton@email.com"/></div>
+            <div class="field"><label>Téléphone</label><input name="f4" type="tel" placeholder="+33 6 XX XX XX XX"/></div>
+            <div class="field"><label>Année de naissance</label><input name="f5" type="number" placeholder="Ex : 2002" min="1950" max="2015"/></div>
+            <div class="field"><label>Taille (cm)</label><input name="f6" type="number" placeholder="170" min="140" max="220"/></div>
+            <div class="field"><label>Expérience défilé</label><select name="f7"><option value="">— Sélectionner —</option><option>Non, première fois</option><option>Oui, en association</option><option>Oui, professionnellement</option></select></div>
+            <div class="field"><label>Vous nous avez connus via</label><select name="f8"><option value="">— Sélectionner —</option><option>Instagram</option><option>TikTok</option><option>Bouche à oreille</option><option>Forum des asso</option></select></div>
+            <div class="field ff"><label>Lettre de motivation *</label><textarea name="f9" required placeholder="Pourquoi souhaites-tu rejoindre Talons Aiguilles ?"></textarea></div>
+            <div class="field ff"><label>Lien photos *</label><input name="f10" type="url" required placeholder="Instagram, Drive, Portfolio…"/></div>
           </div>
           <div class="form-row">
             <button type="submit" class="btn btn-red">Envoyer ma candidature</button>
+            <p class="form-err" id="mferr" role="alert">L'envoi a échoué. Merci de réessayer ou d'écrire directement à <a href="mailto:celie.nollet@talonsaiguillesedhec.com">celie.nollet@talonsaiguillesedhec.com</a>.</p>
             <p class="form-note">* Champs obligatoires.<br>Données utilisées uniquement pour ce recrutement.</p>
           </div>
         </div>
@@ -745,7 +719,98 @@
   </div>
   <div class="footer-bottom">
     <div class="footer-brand"><p>Talons Aiguilles</p><span>Since 1992 · Première association étudiante de mode en France</span></div>
-    <div class="footer-links"><a href="https://www.instagram.com/talonsaiguillesedhec/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@talonsaiguillesedhec" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.linkedin.com/company/talons-aiguilles/posts/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    <div class="footer-social"><span class="footer-social-label">Rejoins-nous sur :</span><div class="footer-links"><a href="https://www.instagram.com/talonsaiguillesedhec/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span>Instagram</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@talonsaiguillesedhec" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><span>TikTok</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.4 1.9 4 4.5 4.2"/></svg></a><a href="https://www.linkedin.com/company/talons-aiguilles/posts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span>LinkedIn</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6"/><path d="M8 7.5v.01"/><path d="M12 17v-6"/><path d="M12 13.2a3 3 0 0 1 6 0V17"/></svg></a></div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     CANDIDAT
+══════════════════════════════════════════════ -->
+<div class="page" id="page-candidate">
+
+  <div class="page-hero-white" style="background:var(--black);">
+    <p style="font-family:var(--c);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,250,250,.65);margin-bottom:16px;">Candidatures</p>
+    <h1 style="color:var(--white);">DEVENIR <span style="color:var(--red);">CANDIDAT</span></h1>
+  </div>
+
+  <div class="model-intro-grid">
+    <div class="model-text reveal">
+      <p class="section-label">Pourquoi candidater</p>
+      <h2 class="section-title">Une vitrine sur<br>le monde de la mode</h2>
+      <p>Candidater avec Talons Aiguilles, c'est accéder à une vitrine exceptionnelle dans le monde de la mode. Forte de plus de 35 ans d'expérience dans l'organisation de défilés, l'association t'offre un cadre solide pour te faire connaître et vivre une expérience qui compte.</p>
+      <ul class="criteria">
+        <li>Une vitrine exceptionnelle dans l'univers de la mode</li>
+        <li>Une visibilité accrue auprès de notre public et de nos partenaires</li>
+        <li>Une expérience professionnalisante, au plus près de la production d'un défilé</li>
+        <li>L'expertise d'une association de référence dans l'organisation de défilés de mode</li>
+      </ul>
+    </div>
+    <div class="steps-box dl-box reveal rd1">
+      <h3>Les conditions pour <span style="color:var(--red)">candidater</span></h3>
+      <p>Toutes les conditions de candidature sont détaillées dans nos plaquettes. Merci de les consulter attentivement avant de déposer ton dossier.</p>
+      <div class="dl-list">
+        <a class="dl-btn" href="Plaquette-candidats-FR.pdf" download><span>Télécharger la plaquette<small>Version française · PDF</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></a>
+        <a class="dl-btn" href="Plaquette-candidats-EN.pdf" download><span>Download the brochure<small>English version · PDF</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-band reveal">
+    <div class="contact-box">
+      <p>Pour contacter la responsable mannequins, candidats et jury :</p>
+      <div class="contact-mail">
+        <a href="mailto:celie.nollet@talonsaiguillesedhec.com" >celie.nollet@talonsaiguillesedhec.com</a>
+        <button type="button" class="copy-btn" aria-label="Copier l'adresse e-mail" title="Copier l'adresse e-mail" data-mail="celie.nollet@talonsaiguillesedhec.com" onclick="copyMail(this)">
+          <svg class="ic-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+          <svg class="ic-ok" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="copy-tip" role="status">Copié !</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <section class="form-sec">
+    <div class="form-left">
+    <p class="section-label">Candidature</p>
+    <h2 class="section-title">Candidate dès maintenant</h2>
+    <div class="form-wrap">
+      <form onsubmit="gfSubmit(event,'cok','cf')">
+        <div id="cok" class="form-ok"><div class="ck">✓</div><h3>Candidature envoyée !</h3><p>Notre équipe te contactera dans les prochains jours.</p></div>
+        <div id="cf">
+          <div class="fg">
+            <div class="field"><label>Prénom *</label><input name="f1" type="text" required placeholder="Ton prénom"/></div>
+            <div class="field"><label>Nom *</label><input name="f2" type="text" required placeholder="Ton nom"/></div>
+            <div class="field"><label>Email *</label><input name="f3" type="email" required placeholder="ton@email.com"/></div>
+            <div class="field"><label>Téléphone</label><input name="f4" type="tel" placeholder="+33 6 XX XX XX XX"/></div>
+            <div class="field ff"><label>École *</label><input name="f5" type="text" required placeholder="Ton école ou établissement"/></div>
+            <div class="field ff"><label>Lettre de motivation *</label><textarea name="f6" required placeholder="Pourquoi souhaites-tu candidater avec Talons Aiguilles ?"></textarea></div>
+          </div>
+          <div class="form-row">
+            <button type="submit" class="btn btn-red">Envoyer ma candidature</button>
+            <p class="form-err" id="cferr" role="alert">L'envoi a échoué. Merci de réessayer ou d'écrire directement à <a href="mailto:celie.nollet@talonsaiguillesedhec.com">celie.nollet@talonsaiguillesedhec.com</a>.</p>
+            <p class="form-note">* Champs obligatoires.<br>Données utilisées uniquement pour ce recrutement.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+    </div><!-- /.form-left -->
+    <div class="form-photo" style="background-image:url('Photo-catwalk-CJC.png');"></div>
+  </section>
+
+  <div class="footer-cta">
+    <img src="LOGOS.B.png" alt="Logo" class="footer-logo" />
+    <div class="footer-cta-text">
+      <h2>REJOINDRE<br>L'AVENTURE</h2>
+      <p>Mannequin ou partenaire. Il y a une place pour vous.</p>
+    </div>
+    <div class="footer-cta-btns">
+      <button class="btn btn-red" onclick="go('model')">Devenir mannequin</button>
+      <button class="btn btn-outline-w" onclick="go('partner')">Devenir partenaire</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-brand"><p>Talons Aiguilles</p><span>Since 1992 · Première association étudiante de mode en France</span></div>
+    <div class="footer-social"><span class="footer-social-label">Rejoins-nous sur :</span><div class="footer-links"><a href="https://www.instagram.com/talonsaiguillesedhec/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span>Instagram</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@talonsaiguillesedhec" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><span>TikTok</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.4 1.9 4 4.5 4.2"/></svg></a><a href="https://www.linkedin.com/company/talons-aiguilles/posts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span>LinkedIn</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6"/><path d="M8 7.5v.01"/><path d="M12 17v-6"/><path d="M12 13.2a3 3 0 0 1 6 0V17"/></svg></a></div></div>
   </div>
 </div>
 
@@ -811,21 +876,22 @@
       <p class="section-label">Prise de contact</p>
       <h2 class="section-title">Discutons de<br>votre partenariat</h2>
       <div class="form-wrap">
-        <form onsubmit="fOk(event,'pok','pf')">
+        <form onsubmit="gfSubmit(event,'pok','pf')">
           <div id="pok" class="form-ok"><div class="ck">✓</div><h3>Message envoyé !</h3><p>Notre équipe partenariats vous contactera dans les 48h.</p></div>
           <div id="pf">
             <div class="fg">
-              <div class="field"><label>Entreprise *</label><input type="text" required placeholder="Votre entreprise"/></div>
-              <div class="field"><label>Secteur</label><select><option value="">— Sélectionner —</option><option>Mode & Textile</option><option>Beauté & Cosmétiques</option><option>Luxe & Accessoires</option><option>Finance & Services</option><option>Médias & Communication</option><option>Autre</option></select></div>
-              <div class="field"><label>Contact *</label><input type="text" required placeholder="Prénom Nom"/></div>
-              <div class="field"><label>Fonction</label><input type="text" placeholder="Directeur Marketing…"/></div>
-              <div class="field"><label>Email *</label><input type="email" required placeholder="contact@entreprise.com"/></div>
-              <div class="field"><label>Téléphone</label><input type="tel" placeholder="+33 1 XX XX XX XX"/></div>
-              <div class="field ff"><label>Type de partenariat souhaité</label><select><option value="">— Sélectionner —</option><option>Formule de partenariat</option><option>Sur mesure</option></select></div>
-              <div class="field ff"><label>Votre message *</label><textarea required placeholder="Décrivez vos objectifs et comment vous envisagez ce partenariat…"></textarea></div>
+              <div class="field"><label>Entreprise *</label><input name="f1" type="text" required placeholder="Votre entreprise"/></div>
+              <div class="field"><label>Secteur</label><select name="f2"><option value="">— Sélectionner —</option><option>Mode & Textile</option><option>Beauté & Cosmétiques</option><option>Luxe & Accessoires</option><option>Finance & Services</option><option>Médias & Communication</option><option>Autre</option></select></div>
+              <div class="field"><label>Contact *</label><input name="f3" type="text" required placeholder="Prénom Nom"/></div>
+              <div class="field"><label>Fonction</label><input name="f4" type="text" placeholder="Directeur Marketing…"/></div>
+              <div class="field"><label>Email *</label><input name="f5" type="email" required placeholder="contact@entreprise.com"/></div>
+              <div class="field"><label>Téléphone</label><input name="f6" type="tel" placeholder="+33 1 XX XX XX XX"/></div>
+              <div class="field ff"><label>Type de partenariat souhaité</label><select name="f7"><option value="">— Sélectionner —</option><option>Formule de partenariat</option><option>Sur mesure</option></select></div>
+              <div class="field ff"><label>Votre message *</label><textarea name="f8" required placeholder="Décrivez vos objectifs et comment vous envisagez ce partenariat…"></textarea></div>
             </div>
             <div class="form-row">
               <button type="submit" class="btn btn-red">Envoyer ma demande</button>
+            <p class="form-err" id="pferr" role="alert">L'envoi a échoué. Merci de réessayer ou d'écrire directement à <a href="mailto:alexis.davilerd@talonsaiguillesedhec.com">alexis.davilerd@talonsaiguillesedhec.com</a>.</p>
               <p class="form-note">* Champs obligatoires.<br>Réponse sous 48h ouvrées.</p>
             </div>
           </div>
@@ -848,7 +914,7 @@
   </div>
   <div class="footer-bottom">
     <div class="footer-brand"><p>Talons Aiguilles</p><span>Since 1992 · Première association étudiante de mode en France</span></div>
-    <div class="footer-links"><a href="https://www.instagram.com/talonsaiguillesedhec/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@talonsaiguillesedhec" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.linkedin.com/company/talons-aiguilles/posts/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    <div class="footer-social"><span class="footer-social-label">Rejoins-nous sur :</span><div class="footer-links"><a href="https://www.instagram.com/talonsaiguillesedhec/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span>Instagram</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@talonsaiguillesedhec" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><span>TikTok</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.4 1.9 4 4.5 4.2"/></svg></a><a href="https://www.linkedin.com/company/talons-aiguilles/posts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span>LinkedIn</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6"/><path d="M8 7.5v.01"/><path d="M12 17v-6"/><path d="M12 13.2a3 3 0 0 1 6 0V17"/></svg></a></div></div>
   </div>
 </div>
 
@@ -924,13 +990,13 @@
   </div>
   <div class="footer-bottom">
     <div class="footer-brand"><p>Talons Aiguilles</p><span>Since 1992 · Première association étudiante de mode en France</span></div>
-    <div class="footer-links"><a href="https://www.instagram.com/talonsaiguillesedhec/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@talonsaiguillesedhec" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.linkedin.com/company/talons-aiguilles/posts/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    <div class="footer-social"><span class="footer-social-label">Rejoins-nous sur :</span><div class="footer-links"><a href="https://www.instagram.com/talonsaiguillesedhec/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span>Instagram</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@talonsaiguillesedhec" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><span>TikTok</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.4 1.9 4 4.5 4.2"/></svg></a><a href="https://www.linkedin.com/company/talons-aiguilles/posts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span>LinkedIn</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6"/><path d="M8 7.5v.01"/><path d="M12 17v-6"/><path d="M12 13.2a3 3 0 0 1 6 0V17"/></svg></a></div></div>
   </div>
 </div>
 
 <script>
   /* Navigation */
-  const PAGES = ['home','about','model','partner','contact'];
+  const PAGES = ['home','about','model','candidate','partner','contact'];
   const curtain = document.getElementById('curtain');
 
   function go(name) {
@@ -984,11 +1050,72 @@
     document.querySelectorAll('.cnt[data-v]').forEach(el => co.observe(el));
   }
 
-  /* Forms */
-  function fOk(e, okId, fId) {
+  /* Forms → Google Forms
+     Pour chaque formulaire : url = lien "formResponse" du Google Form,
+     entries = identifiants "entry.xxxx" de chaque question, dans l'ordre des champs du site. */
+  const GFORMS = {
+    cf: { // Candidature candidat (6 champs : prénom, nom, email, téléphone, école, lettre de motivation)
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLSewjmZEU4DEeqoMmeo1PmZPHV2Y_m3KV5Eie9ayqre4kWTHCg/formResponse',
+      entries: ['entry.2061931322', 'entry.1047090425', 'entry.2031772492', 'entry.98244996', 'entry.1530105617', 'entry.1194516664']
+    },
+    mf: { // Candidature mannequin (10 champs : prénom, nom, email, téléphone, année de naissance, taille, expérience, source, lettre de motivation, lien photos)
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLSdcZGIVbwyKpe4SebOOy7iphSuEJObRC3Q59s7gyrVdCSCflw/formResponse',
+      entries: ['entry.392135235', 'entry.6031263', 'entry.482156791', 'entry.252855437', 'entry.67387755', 'entry.1291617436', 'entry.1226388179', 'entry.185076593', 'entry.980557672', 'entry.1218319614']
+    },
+    pf: { // Demande de partenariat (8 champs : entreprise, secteur, contact, fonction, email, téléphone, type de partenariat, message)
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLSd7bzAgYuuUcs9kUoG65_bhCxE7qoPULcvna5YqdL2T1TkBtQ/formResponse',
+      entries: ['entry.1895637648', 'entry.54975205', 'entry.1184626260', 'entry.983613884', 'entry.1299728809', 'entry.1894043016', 'entry.130222404', 'entry.67831384']
+    }
+  };
+
+  function gfSubmit(e, okId, fId) {
     e.preventDefault();
-    document.getElementById(fId).style.display='none';
-    document.getElementById(okId).style.display='block';
+    const form = e.target, cfg = GFORMS[fId];
+    const err = document.getElementById(fId + 'err');
+    const btn = form.querySelector('button[type="submit"]');
+    err.style.display = 'none';
+    if (!cfg || cfg.url.includes('REMPLACER') || cfg.entries.some(x => /entry\.0{5,}/.test(x))) {
+      console.error('Google Forms non configuré pour le formulaire', fId);
+      err.style.display = 'block';
+      return;
+    }
+    const body = new URLSearchParams();
+    form.querySelectorAll('[name^="f"]').forEach(el => {
+      const i = parseInt(el.name.slice(1), 10) - 1;
+      const v = el.value.trim();
+      if (v !== '' && cfg.entries[i]) body.append(cfg.entries[i], v);
+    });
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Envoi en cours…';
+    const ok = () => {
+      document.getElementById(fId).style.display = 'none';
+      document.getElementById(okId).style.display = 'block';
+    };
+    const fail = () => { err.style.display = 'block'; };
+    const end = () => { btn.disabled = false; btn.textContent = label; };
+
+    /* Plan B : envoi par formulaire caché + iframe (marche aussi en ouvrant le fichier en local) */
+    const viaIframe = () => {
+      const name = 'gf_' + Date.now();
+      const fr = document.createElement('iframe');
+      fr.name = name; fr.style.display = 'none';
+      const f = document.createElement('form');
+      f.method = 'POST'; f.action = cfg.url; f.target = name; f.style.display = 'none';
+      f.acceptCharset = 'UTF-8';
+      body.forEach((v, k) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; f.appendChild(i); });
+      document.body.appendChild(fr); document.body.appendChild(f);
+      let done = false;
+      const clean = () => { setTimeout(() => { fr.remove(); f.remove(); }, 500); };
+      setTimeout(() => {
+        fr.addEventListener('load', () => { if (done) return; done = true; clean(); ok(); end(); });
+        f.submit();
+        setTimeout(() => { if (done) return; done = true; clean(); fail(); end(); }, 15000);
+      }, 60);
+    };
+
+    fetch(cfg.url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+      .then(() => { ok(); end(); })
+      .catch(e => { console.warn('fetch bloqué, essai par iframe :', e); viaIframe(); });
   }
 
   initReveal(); initCounters();
