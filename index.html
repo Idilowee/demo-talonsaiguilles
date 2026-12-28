@@ -230,7 +230,7 @@
 
     /* Hint tap sur mobile */
     @media (hover: none) {
-      .eng-photo { height: 75vh; }
+      .eng-photo { height: auto; aspect-ratio: 4 / 5; min-height: 440px; max-height: 90vh; }
       .eng-photo::after { content: 'Appuyer pour découvrir'; position: absolute; top: 16px; left: 0; right: 0; text-align: center; font-family: var(--c); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.6); z-index: 10; transition: opacity .4s; pointer-events: none; }
       .eng-photo.tapped::after { opacity: 0; }
       .eng-text { pointer-events: none; }
@@ -280,7 +280,9 @@
     .cc-card .copy-btn:hover, .cc-card .copy-btn:focus-visible, .cc-card .copy-btn.copied { background: var(--red); border-color: var(--red); color: var(--white); }
 
     /* Contact responsable */
-    .contact-band { padding: 56px 64px 0; background: #F5F3F0; }
+    .contact-band { padding: 56px 64px; background: #F5F3F0; }
+    .contact-band + .form-sec .form-left { padding-top: 24px; }
+    .offers-before-contact { padding-bottom: 56px; }
     .contact-band-tight { padding-top: 0; }
     .contact-box { background: var(--black); border-left: 4px solid var(--red); padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
     .contact-box p { font-family: var(--c); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,250,250,.75); line-height: 1.6; max-width: 420px; }
@@ -364,7 +366,8 @@
       .page-hero-white { padding: 60px 32px; }
       .numbers-dark { padding: 60px 32px; }
       .ev-list { padding: 0 32px 60px; }
-      .form-sec { padding: 60px 32px 80px; }
+      .form-sec { padding: 0; }
+      .form-left { padding: 60px 32px 80px; }
       .partner-why, .offers { padding: 60px 32px; }
       .engagements-title { padding: 48px 32px 32px; }
       .model-text { padding: 60px 32px; }
@@ -373,7 +376,8 @@
       .cc-sec { padding: 60px 32px; }
       .cc-grid { grid-template-columns: 1fr; }
       .cc-card { padding: 28px 24px; }
-      .contact-band { padding: 40px 32px 0; }
+      .contact-band { padding: 40px 32px; }
+      .offers-before-contact { padding-bottom: 40px; }
       .contact-band-tight { padding-top: 0; }
       .contact-box { padding: 28px 24px; }
     }
@@ -394,6 +398,11 @@
       .offers-grid { grid-template-columns: 1fr; }
       .fg { grid-template-columns: 1fr; }
       .footer-cta { grid-template-columns: 1fr; }
+      .form-sec { grid-template-columns: 1fr; }
+      .form-photo { min-height: 0; aspect-ratio: 4 / 5; width: 100%; background-position: center top; }
+      .who-right-photo { min-height: 0; aspect-ratio: 4 / 5; width: 100%; }
+      .eng-photo { height: auto; aspect-ratio: 4 / 5; min-height: 440px; }
+      .footer-cta-btns .btn, .hero-ctas .btn { flex: 1 1 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-title .w, .hero-eyebrow, .hero-sub, .hero-ctas { animation: none; opacity: 1; transform: none; }
@@ -438,6 +447,7 @@
       <p class="hero-sub">Première association étudiante de mode en France.<br>Trois défilés par an, des créateurs du monde entier.<br>35 ans d'histoire à Roubaix.</p>
       <div class="hero-ctas">
         <button class="btn btn-red" onclick="go('model')">Devenir mannequin</button>
+        <button class="btn btn-outline-w" onclick="go('candidate')">Devenir candidat</button>
         <button class="btn btn-outline-w" onclick="go('partner')">Devenir partenaire</button>
       </div>
     </div>
@@ -496,10 +506,11 @@
     <img src="LOGOS.B.png" alt="Logo" class="footer-logo reveal" />
     <div class="footer-cta-text reveal">
       <h2>REJOINDRE<br>L'AVENTURE</h2>
-      <p>Mannequin ou partenaire. Il y a une place pour vous.</p>
+      <p>Mannequin, candidat ou partenaire. Il y a une place pour vous.</p>
     </div>
     <div class="footer-cta-btns reveal rd1">
       <button class="btn btn-red" onclick="go('model')">Devenir mannequin</button>
+      <button class="btn btn-outline-w" onclick="go('candidate')">Devenir candidat</button>
       <button class="btn btn-outline-w" onclick="go('partner')">Devenir partenaire</button>
     </div>
   </div>
@@ -615,10 +626,11 @@
     <img src="LOGOS.B.png" alt="Logo" class="footer-logo" />
     <div class="footer-cta-text">
       <h2>REJOINDRE<br>L'AVENTURE</h2>
-      <p>Mannequin ou partenaire. Il y a une place pour vous.</p>
+      <p>Mannequin, candidat ou partenaire. Il y a une place pour vous.</p>
     </div>
     <div class="footer-cta-btns">
       <button class="btn btn-red" onclick="go('model')">Devenir mannequin</button>
+      <button class="btn btn-outline-w" onclick="go('candidate')">Devenir candidat</button>
       <button class="btn btn-outline-w" onclick="go('partner')">Devenir partenaire</button>
     </div>
   </div>
@@ -710,10 +722,11 @@
     <img src="LOGOS.B.png" alt="Logo" class="footer-logo" />
     <div class="footer-cta-text">
       <h2>REJOINDRE<br>L'AVENTURE</h2>
-      <p>Mannequin ou partenaire. Il y a une place pour vous.</p>
+      <p>Mannequin, candidat ou partenaire. Il y a une place pour vous.</p>
     </div>
     <div class="footer-cta-btns">
       <button class="btn btn-red" onclick="go('model')">Devenir mannequin</button>
+      <button class="btn btn-outline-w" onclick="go('candidate')">Devenir candidat</button>
       <button class="btn btn-outline-w" onclick="go('partner')">Devenir partenaire</button>
     </div>
   </div>
@@ -801,10 +814,11 @@
     <img src="LOGOS.B.png" alt="Logo" class="footer-logo" />
     <div class="footer-cta-text">
       <h2>REJOINDRE<br>L'AVENTURE</h2>
-      <p>Mannequin ou partenaire. Il y a une place pour vous.</p>
+      <p>Mannequin, candidat ou partenaire. Il y a une place pour vous.</p>
     </div>
     <div class="footer-cta-btns">
       <button class="btn btn-red" onclick="go('model')">Devenir mannequin</button>
+      <button class="btn btn-outline-w" onclick="go('candidate')">Devenir candidat</button>
       <button class="btn btn-outline-w" onclick="go('partner')">Devenir partenaire</button>
     </div>
   </div>
@@ -840,7 +854,7 @@
     </div>
   </section>
 
-  <section class="offers">
+  <section class="offers offers-before-contact">
     <p class="section-label">Nos offres</p>
     <h2 class="section-title">Une formule de<br>partenariat unique</h2>
     <div class="offers-grid offers-single">
@@ -905,10 +919,11 @@
     <img src="LOGOS.B.png" alt="Logo" class="footer-logo" />
     <div class="footer-cta-text">
       <h2>REJOINDRE<br>L'AVENTURE</h2>
-      <p>Mannequin ou partenaire. Il y a une place pour vous.</p>
+      <p>Mannequin, candidat ou partenaire. Il y a une place pour vous.</p>
     </div>
     <div class="footer-cta-btns">
       <button class="btn btn-red" onclick="go('model')">Devenir mannequin</button>
+      <button class="btn btn-outline-w" onclick="go('candidate')">Devenir candidat</button>
       <button class="btn btn-outline-w" onclick="go('partner')">Devenir partenaire</button>
     </div>
   </div>
@@ -981,10 +996,11 @@
     <img src="LOGOS.B.png" alt="Logo" class="footer-logo" />
     <div class="footer-cta-text">
       <h2>REJOINDRE<br>L'AVENTURE</h2>
-      <p>Mannequin ou partenaire. Il y a une place pour vous.</p>
+      <p>Mannequin, candidat ou partenaire. Il y a une place pour vous.</p>
     </div>
     <div class="footer-cta-btns">
       <button class="btn btn-red" onclick="go('model')">Devenir mannequin</button>
+      <button class="btn btn-outline-w" onclick="go('candidate')">Devenir candidat</button>
       <button class="btn btn-outline-w" onclick="go('partner')">Devenir partenaire</button>
     </div>
   </div>
